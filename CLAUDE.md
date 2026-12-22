@@ -1,7 +1,7 @@
 # Tiflis Insider – Übergabe für Claude Code
 
 Statische Website auf GitHub Pages (Repo dancryptomind-hub/tiflis-guide). Live: https://dancryptomind-hub.github.io/tiflis-guide/
-Marke: „Tiflis Insider“. Rechtlicher Anbieter (nur Impressum/Datenschutz): FreedomByDan LLC. Projekt strikt getrennt von Geld Kompass und anderen Projekten.
+Marke: „Tiflis Insider“. Rechtlicher Anbieter steht nur im Impressum (FreedomByDan LLC). Den Namen FreedomByDan sonst nirgends verwenden. Projekt strikt getrennt von Geld Kompass und anderen Projekten.
 
 ## Veröffentlichen
 - GitHub Pages liest den Branch `gh-pages`. Nach jeder Änderung beide pushen: `main` und `main:gh-pages`.
