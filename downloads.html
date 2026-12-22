@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Downloads | Tiflis Insider</title>
+<meta name="description" content="Gekaufte Reiseführer und Touren erneut herunterladen.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://dancryptomind-hub.github.io/tiflis-guide/downloads.html">
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%237a1f2b'/><path d='M12 5v14M5 12h14' stroke='%23f7f1e8' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<meta name="theme-color" content="#7a1f2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiflis Insider">
+<meta property="og:title" content="Meine Downloads | Tiflis Insider">
+<meta property="og:description" content="Gekaufte Reiseführer und Touren erneut herunterladen.">
+<meta property="og:url" content="https://dancryptomind-hub.github.io/tiflis-guide/downloads.html">
+<meta property="og:image" content="https://dancryptomind-hub.github.io/tiflis-guide/og-image.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="marke" href="index.html">Tiflis Insider <small>Georgien</small></a>
+    <nav>
+      <a href="tiflis.html" class="nav-weg">Reiseplanung</a>
+      <a href="tiflis-karte.html">Karte</a>
+      <a href="gratis.html" class="nav-weg">Gratis</a>
+      <a href="shop.html" class="nav-shop">Shop</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="kick">Kundenbereich</div>
+  <h1>Meine Downloads</h1>
+  <p class="lead">Gib die E-Mail-Adresse vom Kauf und die Rechnungsnummer aus deiner Rechnung ein. Du bekommst sofort neue Download-Links.</p>
+  <form class="formular" id="f">
+    <label for="mail">E-Mail-Adresse</label>
+    <input id="mail" type="email" autocomplete="email" required>
+    <label for="nr">Rechnungsnummer</label>
+    <input id="nr" type="text" placeholder="z. B. ABCD1234-0001" required>
+    <button class="knopf" type="submit" style="margin-top:8px">Downloads anzeigen</button>
+  </form>
+  <div id="ergebnis" style="margin-top:24px"></div>
+  <p class="klein">Keine Rechnung gefunden? Schau im Spam-Ordner nach oder schreib über das <a href="impressum.html">Kontaktformular</a>. Käufe über den früheren Shop findest du in der E-Mail von damals.</p>
+</div>
+<footer>
+  <div class="foot-in">
+    <a href="index.html">Start</a>
+    <a href="tiflis.html">Reiseplanung</a>
+    <a href="tiflis-karte.html">Karte</a>
+    <a href="gratis.html">10 Geheimtipps gratis</a>
+    <a href="shop.html">Shop</a>
+    <a href="downloads.html">Meine Downloads</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <p>© 2026 Tiflis Insider · Reiseführer, Touren und Karten für Tiflis und Georgien, vor Ort geschrieben.</p>
+  </div>
+</footer>
+<script>
+var FN="https://vqvsyrvuyulmktmqpmko.supabase.co/functions/v1/tiflis-shop";
+var NAMEN={"tiflis_komplett":"Tiflis Komplett","tiflis_guide":"Der Reiseführer","tiflis_touren":"Die fertigen Touren"};
+function zeige(d){
+  var box=document.getElementById('ergebnis');
+  if(!d.ok){box.innerHTML='<p class="hinweis">'+(d.reason==='revoked'?'Diese Bestellung wurde erstattet, die Downloads sind deshalb gesperrt.':'Dazu haben wir keine Bestellung gefunden. Prüfe E-Mail und Rechnungsnummer.')+'</p>';return;}
+  var n=NAMEN[d.product]||'Deine Tour';
+  var h='<h2>'+n+'</h2><ul class="dl-liste">';
+  d.links.forEach(function(l){h+='<li><a href="'+l.url+'" rel="noopener">'+l.label.replace(/</g,'&lt;')+'</a></li>';});
+  h+='</ul>';
+  if(d.incomplete) h+='<p class="hinweis">Ein Teil deiner Dateien wird gerade noch bereitgestellt. Lade diese Seite in ein paar Minuten neu oder öffne später <a href="downloads.html">Meine Downloads</a>.</p>';
+  h+='<p class="klein">Die Links gelten drei Stunden. Danach öffnest du einfach diese Seite oder <a href="downloads.html">Meine Downloads</a> neu.</p>';
+  box.innerHTML=h;
+}
+</script>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var box=document.getElementById('ergebnis');
+  box.innerHTML='<p><span class="lade"></span>Einen Moment …</p>';
+  fetch(FN+'/access',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:document.getElementById('mail').value,number:document.getElementById('nr').value})})
+   .then(function(r){return r.json();}).then(zeige).catch(function(){box.innerHTML='<p class="hinweis">Gerade nicht erreichbar. Versuch es in einer Minute noch einmal.</p>';});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danke für deinen Kauf | Tiflis Insider</title>
+<meta name="description" content="Deine Downloads.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://dancryptomind-hub.github.io/tiflis-guide/danke.html">
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%237a1f2b'/><path d='M12 5v14M5 12h14' stroke='%23f7f1e8' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<meta name="theme-color" content="#7a1f2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiflis Insider">
+<meta property="og:title" content="Danke für deinen Kauf | Tiflis Insider">
+<meta property="og:description" content="Deine Downloads.">
+<meta property="og:url" content="https://dancryptomind-hub.github.io/tiflis-guide/danke.html">
+<meta property="og:image" content="https://dancryptomind-hub.github.io/tiflis-guide/og-image.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="marke" href="index.html">Tiflis Insider <small>Georgien</small></a>
+    <nav>
+      <a href="tiflis.html" class="nav-weg">Reiseplanung</a>
+      <a href="tiflis-karte.html">Karte</a>
+      <a href="gratis.html" class="nav-weg">Gratis</a>
+      <a href="shop.html" class="nav-shop">Shop</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="kick">Bestellung erfolgreich</div>
+  <h1>Danke! Hier sind deine Dateien.</h1>
+  <p class="lead">Speichere die PDFs am besten gleich auf dem Handy. Die Rechnung mit Rechnungsnummer bekommst du per E-Mail.</p>
+  <div id="ergebnis"><p><span class="lade"></span>Deine Zahlung wird bestätigt …</p></div>
+  <div class="box gold">
+    <h3 style="margin-top:0">Später wiederfinden</h3>
+    <p>Unter <a href="downloads.html">Meine Downloads</a> gibst du deine E-Mail-Adresse und die Rechnungsnummer ein und bekommst neue Download-Links.</p>
+  </div>
+  <a class="back" href="tiflis-karte.html">→ Zur Karte</a>
+</div>
+<footer>
+  <div class="foot-in">
+    <a href="index.html">Start</a>
+    <a href="tiflis.html">Reiseplanung</a>
+    <a href="tiflis-karte.html">Karte</a>
+    <a href="gratis.html">10 Geheimtipps gratis</a>
+    <a href="shop.html">Shop</a>
+    <a href="downloads.html">Meine Downloads</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <p>© 2026 Tiflis Insider · Reiseführer, Touren und Karten für Tiflis und Georgien, vor Ort geschrieben.</p>
+  </div>
+</footer>
+<script>
+var FN="https://vqvsyrvuyulmktmqpmko.supabase.co/functions/v1/tiflis-shop";
+var NAMEN={"tiflis_komplett":"Tiflis Komplett","tiflis_guide":"Der Reiseführer","tiflis_touren":"Die fertigen Touren"};
+function zeige(d){
+  var box=document.getElementById('ergebnis');
+  if(!d.ok){box.innerHTML='<p class="hinweis">'+(d.reason==='revoked'?'Diese Bestellung wurde erstattet, die Downloads sind deshalb gesperrt.':'Dazu haben wir keine Bestellung gefunden. Prüfe E-Mail und Rechnungsnummer.')+'</p>';return;}
+  var n=NAMEN[d.product]||'Deine Tour';
+  var h='<h2>'+n+'</h2><ul class="dl-liste">';
+  d.links.forEach(function(l){h+='<li><a href="'+l.url+'" rel="noopener">'+l.label.replace(/</g,'&lt;')+'</a></li>';});
+  h+='</ul>';
+  if(d.incomplete) h+='<p class="hinweis">Ein Teil deiner Dateien wird gerade noch bereitgestellt. Lade diese Seite in ein paar Minuten neu oder öffne später <a href="downloads.html">Meine Downloads</a>.</p>';
+  h+='<p class="klein">Die Links gelten drei Stunden. Danach öffnest du einfach diese Seite oder <a href="downloads.html">Meine Downloads</a> neu.</p>';
+  box.innerHTML=h;
+}
+</script>
+<script>
+(function(){
+  var id=new URLSearchParams(location.search).get('session_id')||'';
+  var box=document.getElementById('ergebnis'), versuch=0;
+  if(!/^cs_(live|test)_/.test(id)){box.innerHTML='<p class="hinweis">Diese Seite braucht den Link aus der Kasse. Deine Dateien findest du unter <a href="downloads.html">Meine Downloads</a>.</p>';return;}
+  function hol(){
+    fetch(FN+'/download?session_id='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
+      if(!d.ok&&d.reason==='not_found'&&versuch++<20){setTimeout(hol,2500);return;}
+      if(!d.ok&&d.reason==='not_found'){box.innerHTML='<p class="hinweis">Die Bestätigung dauert ungewöhnlich lange. Lade die Seite in einer Minute neu – deine Zahlung ist sicher angekommen, wenn du eine Rechnung per E-Mail bekommen hast.</p>';return;}
+      zeige(d);
+    }).catch(function(){if(versuch++<20)setTimeout(hol,3000);});
+  }
+  hol();
+})();
+</script>
+</body>
+</html>
