@@ -1,0 +1,189 @@
+/* ======================================================================
+   Gemeinsames Stil-Blatt fuer ALLE Seiten von FreedomByDan.
+
+   Regel: Innerhalb dieser Webseite sieht alles gleich aus. Wer eine neue
+   Seite baut, schreibt KEIN eigenes <style> in die Seite, sondern benutzt
+   diese Klassen. Farben und Groessen stehen nur hier - einmal geaendert,
+   ueberall geaendert.
+
+   Die interaktive Karte (tiflis-karte.html) ist die einzige Ausnahme:
+   sie bringt ihren eigenen Stil mit, weil sie auch einzeln verkauft und
+   offline benutzt wird.
+   ====================================================================== */
+
+:root{
+  --bg:#12141c;          /* Seitenhintergrund */
+  --card:#1a1d28;        /* Kaesten */
+  --line:#2a2e3c;        /* Linien */
+  --txt:#e8eaf0;         /* Fliesstext */
+  --muted:#9aa0b4;       /* Nebentext, Fusszeile */
+  --gold:#e0a04d;        /* Akzent */
+  --gold-2:#f0c987;      /* Ueberschriften, Links */
+  --teal:#34d1bf;        /* zweiter Akzent */
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.7;
+  font-size:17px;
+  -webkit-text-size-adjust:100%;
+}
+
+a{color:var(--gold-2)}
+img{max-width:100%;height:auto;border-radius:12px;display:block}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+
+/* ---------- Kopfzeile mit Menue ---------- */
+.top{
+  border-bottom:1px solid var(--line);
+  background:rgba(18,20,28,.92);
+  position:sticky;top:0;z-index:900;
+  backdrop-filter:blur(8px);
+}
+.top-in{
+  max-width:960px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.marke{
+  font-weight:800;letter-spacing:.02em;color:var(--gold-2);
+  text-decoration:none;font-size:17px;white-space:nowrap;
+}
+.top nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+.top nav a{
+  color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;
+}
+.top nav a:hover,.top nav a[aria-current="page"]{color:var(--gold-2)}
+
+/* ---------- Grundgeruest ---------- */
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 90px}
+.wrap-breit{max-width:960px;margin:0 auto;padding:28px 20px 90px}
+
+.kick{
+  color:var(--gold);font-weight:700;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+h1{font-size:32px;line-height:1.2;margin:6px 0 10px}
+h2{font-size:23px;margin:40px 0 10px;color:var(--gold-2)}
+h3{font-size:18px;margin:26px 0 6px}
+.lead{font-size:19px;color:#d6d9e4}
+.meta{color:var(--muted);font-size:14px;margin:0 0 20px}
+.back{
+  display:inline-block;margin-bottom:16px;color:var(--muted);
+  text-decoration:none;font-size:14px;
+}
+.back:hover{color:var(--gold-2)}
+
+figure{margin:22px 0}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}
+.hero{width:100%;aspect-ratio:16/9;object-fit:cover}
+
+/* ---------- Handlungs-Knoepfe (grosse Klickflaechen) ---------- */
+.cta{
+  display:block;
+  background:linear-gradient(135deg,rgba(224,160,77,.16),rgba(240,201,135,.06));
+  border:1px solid rgba(224,160,77,.5);border-radius:14px;
+  padding:20px 22px;margin:28px 0;text-decoration:none;color:var(--txt);
+}
+.cta:hover{border-color:var(--gold-2)}
+.cta b{color:var(--gold-2);font-size:18px;display:block;margin-bottom:4px}
+.cta small{color:var(--muted);font-size:14px;display:block}
+.cta.teal{
+  background:linear-gradient(135deg,rgba(52,209,191,.14),rgba(52,209,191,.04));
+  border-color:rgba(52,209,191,.5);
+}
+.cta.teal b{color:var(--teal)}
+
+.knopf{
+  display:inline-block;background:var(--gold);color:#16181f;
+  font-weight:800;text-decoration:none;border-radius:10px;
+  padding:13px 24px;font-size:16px;
+}
+.knopf:hover{background:var(--gold-2)}
+.knopf.leer{
+  background:transparent;color:var(--gold-2);
+  border:1px solid rgba(224,160,77,.55);
+}
+.knopf.leer:hover{border-color:var(--gold-2);background:rgba(224,160,77,.10)}
+
+/* ---------- Kaesten, Inhaltsverzeichnis, Merkzettel ---------- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+.toc h4{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.toc ul{margin:0;padding-left:18px}
+.toc a{text-decoration:none}
+
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+.box h3{margin-top:0}
+.box.gold{border-color:rgba(224,160,77,.5)}
+
+.tag{
+  display:inline-block;background:rgba(224,160,77,.14);color:var(--gold-2);
+  font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px;margin-bottom:10px;
+}
+
+.faq{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.faq h3{margin:14px 0 2px}
+
+/* ---------- Tabellen ---------- */
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold-2);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+
+/* ---------- Kacheln (Startseite, Uebersichten) ---------- */
+.raster{display:grid;gap:18px;margin:26px 0}
+.raster.zwei{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.raster.drei{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+.kachel{
+  display:block;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:20px;text-decoration:none;color:var(--txt);
+}
+.kachel:hover{border-color:rgba(224,160,77,.55)}
+.kachel b{display:block;color:var(--gold-2);font-size:17px;margin-bottom:6px}
+.kachel span{display:block;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+/* ---------- Kopfbereich der Startseite ---------- */
+.hero-box{
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 380px at 50% -120px,rgba(224,160,77,.16),transparent 70%),
+    var(--bg);
+}
+.hero-in{max-width:760px;margin:0 auto;padding:54px 20px 44px;text-align:center}
+.hero-in h1{font-size:38px;margin:10px 0 14px}
+.hero-in p{color:#d6d9e4;font-size:19px;margin:0 auto 26px;max-width:620px}
+.hero-knoepfe{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Fusszeile ---------- */
+footer{
+  border-top:1px solid var(--line);
+  margin-top:20px;
+}
+.foot-in{
+  max-width:960px;margin:0 auto;padding:26px 20px 60px;
+  font-size:13.5px;color:var(--muted);
+}
+.foot-in a{color:var(--muted);text-decoration:none;margin-right:16px}
+.foot-in a:hover{color:var(--gold-2)}
+.foot-in p{margin:12px 0 0}
+
+/* ---------- kleine Bildschirme ---------- */
+@media (max-width:560px){
+  h1{font-size:27px}
+  .hero-in h1{font-size:30px}
+  .hero-in{padding:38px 20px 34px}
+  body{font-size:16.5px}
+}
+
+/* Partnerkasten (Anzeige) */
+.tp-box{margin:28px 0;padding:18px 20px;border:1px dashed rgba(224,160,77,.7);border-radius:14px;background:rgba(224,160,77,.06)}
+.tp-box b{display:block;font-size:1.08rem;margin:4px 0 6px}.tp-box p{margin:0 0 12px}
+.tp-tag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.tp-btns{display:flex;flex-wrap:wrap;gap:10px}.tp-btns a{display:inline-block;padding:11px 18px;border-radius:10px;background:#e0a04d;color:#1a1410;font-weight:600;text-decoration:none}
+.tp-box small{display:block;margin-top:10px;opacity:.7}
