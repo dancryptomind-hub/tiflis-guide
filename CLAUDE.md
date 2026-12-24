@@ -28,6 +28,10 @@ Marke: „Tiflis Insider“. Rechtlicher Anbieter steht nur im Impressum (Freedo
 - **Impressum/Datenschutz**: Anschrift und Anbieter bleiben. Neue Dienste (z. B. Newsletter, Routenberechnung) im Datenschutz ergänzen, nichts streichen.
 - **Gratis-PDF-Inhalt**: Darf nichts aus den Bezahlprodukten enthalten.
 
+## Sicherheit
+- Jede Seite hat im `<head>` einen Block `<!-- sicherheit -->…<!-- /sicherheit -->` (Browser-Sicherheitsregeln, Referrer, `klickschutz.js`). Nicht von Hand ändern: nach neuen Seiten oder neuen externen Diensten `python3 scripts/sicherheit.py .` laufen lassen und Dienste dort eintragen (z. B. neuer Newsletter-Anbieter, neue Funktion).
+- Keine Schlüssel oder Tokens ins Repo. `.github/workflows/codeql.yml` prüft das JavaScript automatisch.
+
 ## Regeln
 - Deutsch, Preise in Euro mit Komma. Stripe-Preise enden auf ,95.
 - Keine Inhalte aus den Bezahl-PDFs öffentlich auf die Seite stellen.
